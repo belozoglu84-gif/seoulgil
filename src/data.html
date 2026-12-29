@@ -1,0 +1,184 @@
+{# 국문과 영문 문구를 t('국문', '영문')에 나란히 작성합니다. #}
+{% set services = [
+ {'name': t('전시·행사 기획','Exhibitions & events'), 'en': 'Exhibitions & Events', 'img': 'svc-events', 'vid': 'svc-events',
+  'alt': t('붉은 조명등이 선 전시장 부스 사이를 오가는 관람객','Visitors passing booths under red lamps at a trade show'),
+  'line': t('목적에 맞는 자리를 만듭니다','Events built around a purpose'),
+  'desc': t('행사의 목적과 참가자에 맞춰 공간과 프로그램을 설계합니다. 등록, 발표 진행, 동선, 상담 일정까지 관리합니다.','We shape the space and programme around your goals and your guests, then manage registration, sessions, visitor flow and meeting schedules.'),
+  'outs': [t('행사 기획안','Event proposal'), t('운영 매뉴얼','Run of show'), t('결과보고서','Final report')]},
+ {'name': t('해외시장 조사','Market research'), 'en': 'Market Research', 'img': 'svc-research', 'vid': 'svc-research',
+  'alt': t('회의 탁자 위 도표를 두고 이야기하는 세 사람','Three people discussing charts at a meeting table'),
+  'line': t('어디서 시작할지 좁혀 드립니다','Know where to start'),
+  'desc': t('AI로 현지 자료를 모아 분류하고 사람이 원문과 대조합니다. 유통 경로와 경쟁 제품을 비교해 먼저 갈 시장을 정하도록 돕습니다.','We use AI to gather local sources, then check them against the originals by hand. You get a clear comparison of channels, competitors and candidate markets.'),
+  'outs': [t('시장별 비교표','Market comparison'), t('유통 경로 분석','Channel analysis'), t('진출 제안서','Entry proposal')]},
+ {'name': t('바이어 발굴·상담 주선','Buyer research & meetings'), 'en': 'Business Matching', 'img': 'svc-matching', 'vid': 'svc-matching',
+  'alt': t('상담 탁자에서 서류에 서명하는 참가자들','Participants signing papers at a meeting table'),
+  'line': t('만날 이유가 있는 사람을 찾습니다','Meetings with a reason'),
+  'desc': t('제품과 바이어의 구매 조건을 비교하고 양쪽의 상담 의사를 확인합니다. 한국에서 협력사를 찾는 해외 기업에도 국내 기업을 소개합니다.','We compare what you make with what buyers need and confirm interest on both sides. We also introduce Korean partners to companies abroad.'),
+  'outs': [t('후보 기업 목록','Partner shortlist'), t('매칭 근거','Match rationale'), t('1:1 상담 일정표','Meeting schedule')]},
+ {'name': t('글로벌 홍보 디자인','International design'), 'en': 'Brand Communications', 'img': 'svc-design', 'vid': 'svc-design',
+  'alt': t('큰 화면 앞에 모여 시안을 보는 디자이너들','Designers gathered around a large screen reviewing a draft'),
+  'line': t('처음 보는 사람도 알아보게 합니다','Clear at first sight'),
+  'desc': t('제품의 쓰임과 강점이 분명하게 전해지도록 영문 문안과 시각 자료를 만듭니다. 소개서와 부스 그래픽을 하나의 이야기로 잇습니다.','We write and design English materials that explain your product quickly, from the company profile to the booth, as one story.'),
+  'outs': [t('영문 회사소개서','English company profile'), t('제품 브로슈어','Product brochure'), t('전시 그래픽','Exhibit graphics')]}
+] %}
+
+{% set programs = [
+ {'name': t('수출상담회','Export business meetings'), 'en': 'Export meetings', 'img': 'prog-meetings', 'vid': 'prog-meetings',
+  'alt': t('긴 나무 탁자에 둘러앉아 노트북과 자료를 함께 보는 사람들','People at a long wooden table reviewing a laptop and notes together'),
+  'head': t('제품을 찾는 바이어와 그 제품을 만드는 기업이 만납니다.','Where buyers meet the people who make what they need.'),
+  'intro': t('공공기관과 지자체의 수출 지원 사업에 참여하는 기업별로 해외 바이어를 찾습니다. 상담이 끝나면 견적과 샘플 요청이 담당자에게 이어지도록 돕습니다.','For public trade missions and export programmes, we find overseas buyers for each company, arrange the meetings and plan the follow-up.'),
+  'steps': [t('참가 기업의 제품과 희망 시장을 파악하고, 바이어별 관심 품목과 구매 조건을 확인합니다.','Review products and target markets, then confirm each buyer’s interests and purchasing requirements.'), t('상담 시간과 좌석을 배정하고, 현장에서 일정 변경과 통역 요청을 조율합니다.','Allocate times and tables, coordinate interpreters and handle changes on site.'), t('상담일지에서 견적·샘플 요청을 추려 기업별 후속 과제와 함께 주관 기관에 보고합니다.','Pull quote and sample requests from the meeting notes and report next steps for each company to the organiser.')]},
+ {'name': t('해외 전시회','Overseas exhibitions'), 'en': 'Exhibitions', 'img': 'prog-exhibitions', 'vid': 'prog-exhibitions',
+  'alt': t('붉은 카펫이 깔린 전시장 통로를 관람객이 오가는 모습','Visitors moving along a red-carpeted exhibition aisle'),
+  'head': t('부스에 들어선 첫 순간부터 제품의 강점을 보여 줍니다.','Your strengths, clear from the first step into the booth.'),
+  'intro': t('단독 부스부터 여러 기업이 참여하는 공동관까지, 관람객의 동선과 제품 시연, 바이어 상담이 자연스럽게 이어지도록 설계합니다.','From a single booth to a group pavilion, we design a visitor journey that runs from discovery to demonstration to a buyer conversation.'),
+  'steps': [t('전시 주제와 참가 제품을 분석해 부스 콘셉트, 전시 그래픽과 영문 홍보물을 준비합니다.','Study the show and the products, then prepare the booth concept, graphics and English materials.'), t('방문객 안내와 시연 일정을 관리하고, 관심 제품에 따라 기업 담당자와 상담을 연결합니다.','Run visitor flow and demonstrations and introduce buyers to the right company representative.'), t('방문객의 질문과 자료 요청을 정리해 전달하고, 영문 소개서에 보완할 내용을 제안합니다.','Pass on visitor questions and material requests and recommend updates to your sales materials.')]},
+ {'name': t('투자설명회','Investor presentation events'), 'en': 'Investor events', 'img': 'prog-investors', 'vid': 'prog-investors',
+  'alt': t('조명이 밝은 무대를 향해 객석이 가득 찬 강당','A full auditorium facing a brightly lit stage'),
+  'head': t('기업의 기술과 시장성을 투자자가 이해하는 말로 전합니다.','Your technology, told in terms investors understand.'),
+  'intro': t('스타트업의 사업 단계에 맞게 투자설명회와 데모데이를 기획합니다. 발표와 질의응답, 개별 미팅을 한 흐름으로 구성합니다.','We plan investor briefings and demo days around each startup’s stage, joining pitches, Q&A and private meetings into one flow.'),
+  'steps': [t('참가 기업과 발표의 핵심 내용을 정리하고, 투자자 관심 분야를 고려해 발표 순서를 구성합니다.','Refine each company’s key messages and order the programme around investor interests.'), t('리허설과 발표 시간, 질의응답을 관리하고 관심을 보인 투자자와의 개별 미팅을 조율합니다.','Run rehearsals, stage timing and Q&A, and arrange meetings with interested investors.'), t('투자자가 요청한 자료와 주요 질문을 기업별로 전달하고 추가 미팅 일정을 협의합니다.','Send each team the investors’ questions and material requests and schedule follow-up meetings.')]}
+] %}
+
+{% set how = [
+ (t('4가지','4'), t('맡길 수 있는 일','Services'), t('필요한 일 하나만 맡기셔도 됩니다.','Hire us for one, or for all four.')),
+ (t('3단계','3'), t('사전 준비 · 현장 · 사후','Before · on site · after'), t('행사 앞뒤를 한 팀이 맡습니다.','One team, before, during and after.')),
+ (t('양쪽 확인','Both sides'), t('만남을 잡기 전에','Before any meeting'), t('바이어와 기업 모두의 상담 의사를 확인합니다.','We confirm interest on both sides first.')),
+ (t('원문 대조','Checked'), t('AI가 모은 자료','Sources gathered by AI'), t('보고서에 넣기 전에 사람이 원문과 대조합니다.','A person checks every finding against the original.')),
+ (t('출처 표기','Sourced'), t('보고서의 숫자마다','Every figure'), t('출처와 발표일을 함께 적습니다.','Named with its source and date.')),
+ (t('9901 · 9902','KONEPS'), t('나라장터 등록 업종','Public procurement'), t('행사대행업 · 광고대행업','Registered with Korea’s public procurement system.'))
+] %}
+
+{% set faqs = [
+ (t('예산이나 공고가 확정되기 전에도 상담할 수 있나요?','Can we talk before the budget is confirmed?'), t('네. 사업 목적과 예상 시기, 참가 규모를 알려 주시면 준비할 일을 정리해 드립니다. 공공기관 사업은 해당 기관의 발주 절차를 따릅니다.','Yes. Share your goals, timing and expected size, and we will outline what needs preparing. Public projects follow the commissioning body’s procurement rules.')),
+ (t('바이어 조사나 영문 자료만 맡길 수 있나요?','Can we hire you for one task only?'), t('네. 필요한 일 하나만 맡기실 수 있습니다. 쓰시던 소개서가 있으면 그 자료에서 시작합니다.','Yes. Market research, buyer research and English materials are each available on their own. If you have a company profile already, we start from it.')),
+ (t('행사가 끝나면 무엇을 받나요?','What do we receive after an event?'), t('기관에는 상담 현황과 요청 사항을 담은 결과보고서를 드립니다. 참가 기업에는 바이어의 질문과 견적·샘플 요청을 정리해 드립니다.','Organisers receive a final report. Participating companies receive buyer questions, quote requests and sample requests, sorted by company.')),
+ (t('AI로 조사한 자료를 믿을 수 있나요?','How do you use AI?'), t('AI는 자료를 모으고 분류할 때 씁니다. 보고서에 넣는 내용은 사람이 원문과 대조하고 출처를 함께 적습니다.','To collect and sort sources. A person checks every finding against the original before it goes into a report, with the source named.')),
+ (t('해외 기업도 의뢰할 수 있나요?','We are outside Korea. Can you help?'), t('네. 찾는 품목과 사양, 협업 방식을 알려 주세요. 맞는 국내 기업을 찾아 양쪽의 의사를 확인한 뒤 상담을 주선합니다.','Yes. Tell us the product, the specification and how you would like to work together. We find Korean companies that fit and arrange a meeting once both sides agree.'))
+] %}
+
+{# 항목, 강조할 값, 설명 #}
+{% set public_rows = [
+ ('입찰 등록', '나라장터', '입찰참가자격 등록 · 2026년 12월'),
+ ('등록 업종', '9901 · 9902 · 9999', '행사대행업 · 광고대행업 · 기타자유업종'),
+ ('기업 구분', '소기업', '소상공인 확인서 · 유효기간 2026.12.03 ~ 2027.03.31'),
+ ('맡을 수 있는 일', '행사 · 조사 · 홍보물', '수출상담회 · 설명회 · 전시 행사 · 해외시장 조사 · 영문 홍보물'),
+ ('받는 자료', '자료 4종', '행사 기획안 · 운영 매뉴얼 · 상담일지 · 결과보고서'),
+ ('계약', '기관 기준', '계약 방식과 절차는 해당 기관의 기준을 따릅니다.')
+] %}
+
+{% set buyer_steps = [
+ ('Tell us', 'Product category, specifications, order size and how you want to work together.'),
+ ('We search', 'We look through public records, trade fair exhibitors and company materials.'),
+ ('Both sides agree', 'We share contact details only after both companies say yes.'),
+ ('You meet', 'We arrange the meeting, with an interpreter if you need one.')
+] %}
+
+{# ---------- 자료 견본 네 장. 빨간 점(.pin)은 크게 열었을 때만 보인다 ---------- #}
+{% set doc1 %}
+<span class="doc">
+ <span class="doc-top"><span>SEOULGIL · {{t('시장 비교표','Market comparison')}}</span><span class="stamp">{{t('견본','Sample')}}</span></span>
+ <span class="doc-title">{{t('진출 후보 시장 비교','Candidate markets compared')}}<em>{{t('가상의 화장품 기업 A사','Company A · cosmetics (fictional)')}}</em></span>
+ <span class="doc-table">
+  <span class="tr th"><span>{{t('나라','Market')}}</span><span>{{t('중소기업 수출액¹','SME exports¹')}}<b class="pin" data-n="1">1</b></span><span>{{t('들어가는 문','Entry rule')}}<b class="pin" data-n="2">2</b></span><span>{{t('순위','Rank')}}</span></span>
+  <span class="tr"><span>{{t('미국','USA')}}</span><span class="num">{{t('171억 달러','$17.1bn')}}</span><span>{{t('화장품 시설 등록·제품 목록 제출(MoCRA)','Facility registration and product listing (MoCRA)')}}</span><span class="rank r1">1</span></span>
+  <span class="tr"><span>{{t('베트남','Vietnam')}}</span><span class="num">{{t('95억 달러','$9.5bn')}}</span><span>{{t('화장품 제품 공시','Cosmetic product notification')}}</span><span class="rank">2</span></span>
+  <span class="tr"><span>{{t('일본','Japan')}}</span><span class="num">{{t('80억 달러','$8.0bn')}}</span><span>{{t('현지 제조판매업자를 통한 수입','Import through a licensed local marketer')}}</span><span class="rank">3</span></span>
+ </span>
+ <span class="doc-bars"><span style="--v:1"><i></i>{{t('미국','USA')}}</span><span style="--v:.556"><i></i>{{t('베트남','Vietnam')}}</span><span style="--v:.468"><i></i>{{t('일본','Japan')}}</span></span>
+ <span class="doc-note">{{t('먼저 갈 곳: 미국. 이유는 2쪽에. 유통 경로는 온라인 마켓과 드러그스토어를 나눠 봅니다.','First market: USA. Reasons on page 2. Online marketplaces and drugstores are assessed separately.')}}<b class="pin" data-n="3">3</b></span>
+ <span class="doc-src">¹ {{t('관세청, 2026년 1~10월 중소기업 수출액(2026-11-24 발표). 화장품만의 값이 아닌 전체 수출액입니다.','Korea Customs Service, SME exports Jan–Oct 2026 (published 24 Nov 2026). All goods, not cosmetics only.')}}</span>
+</span>
+{% endset %}
+
+{% set doc2 %}
+<span class="doc">
+ <span class="doc-top"><span>SEOULGIL · {{t('영문 소개서','English profile')}}</span><span class="stamp">{{t('견본','Sample')}}</span></span>
+ <span class="doc-title">{{t('고치기 전과 후','Before and after')}}<em>{{t('가상의 용기 제조사 A사','Company A · packaging (fictional)')}}</em></span>
+ <span class="ba">
+  <span class="before"><span class="tag">Before</span><s>We are company which make the best quality cosmetic container with passion and innovation since many years.</s><s>Our product is excellent and many customer is satisfied.</s><b class="pin" data-n="1">1</b></span>
+  <span class="after"><span class="tag">After</span><strong>Airless containers that keep skincare fresh.</strong><span>Company A makes pump bottles that stop air reaching the formula, so products last longer after opening.</span><span class="mini-list"><span>MOQ 5,000 pcs</span><span>Lead time 6 weeks</span><span>Custom colour</span></span><b class="pin" data-n="2">2</b></span>
+ </span>
+ <span class="doc-note">{{t('첫 문장에 무엇을 만드는지, 둘째 문장에 왜 좋은지. 바이어가 묻는 숫자는 맨 아래 한 줄로.','Sentence one says what it is, sentence two why it matters. The numbers buyers ask for sit in one line.')}}<b class="pin" data-n="3">3</b></span>
+</span>
+{% endset %}
+
+{% set doc3 %}
+<span class="doc">
+ <span class="doc-top"><span>SEOULGIL · {{t('상담일지','Meeting notes')}}</span><span class="stamp">{{t('견본','Sample')}}</span></span>
+ <span class="doc-title">{{t('수출상담회 상담일지','Export meeting notes')}}<em>{{t('테이블 07 · 10:30 ~ 11:00','Table 07 · 10:30–11:00')}}</em></span>
+ <span class="kv">
+  <span><b>{{t('바이어','Buyer')}}</b>{{t('B사(가상) · 베트남 · 화장품 유통','Company B (fictional) · Vietnam · distributor')}}</span>
+  <span><b>{{t('참가 기업','Exhibitor')}}</b>{{t('A사(가상) · 에어리스 용기','Company A (fictional) · airless containers')}}</span>
+  <span><b>{{t('통역','Interpreter')}}</b>{{t('영어 · 배정됨','English · assigned')}}</span>
+ </span>
+ <span class="block"><b>{{t('바이어 질문','Buyer questions')}}</b><span>{{t('· 최소 주문 수량을 낮출 수 있는지','· Can the MOQ go lower?')}}</span><span>{{t('· 베트남 공시에 필요한 성분 자료','· Ingredient data for the Vietnam notification')}}</span><b class="pin" data-n="1">1</b></span>
+ <span class="block"><b>{{t('요청','Requests')}}</b><span class="dchips"><span>{{t('견적 · FOB 1,000개','Quote · FOB 1,000 pcs')}}</span><span>{{t('샘플 2종','2 samples')}}</span></span><b class="pin" data-n="2">2</b></span>
+ <span class="todo"><b>{{t('다음 할 일','Next steps')}}</b><span><i></i>{{t('견적서 보내기 · A사 · 3일 안','Send quote · Company A · within 3 days')}}</span><span><i></i>{{t('샘플 보내기 · A사 · 7일 안','Ship samples · Company A · within 7 days')}}</span><span><i></i>{{t('2주 뒤 회신 확인 · 서울길','Check reply in 2 weeks · Seoulgil')}}</span><b class="pin" data-n="3">3</b></span>
+</span>
+{% endset %}
+
+{% set doc4 %}
+<span class="doc">
+ <span class="doc-top"><span>SEOULGIL · {{t('결과보고서','Final report')}}</span><span class="stamp">{{t('견본','Sample')}}</span></span>
+ <span class="doc-title">{{t('결과보고서 차례','Final report · contents')}}<em>{{t('가상의 수출상담회','A fictional export meeting')}}</em></span>
+ <span class="toc">
+  <span><i>1</i>{{t('사업 개요','Overview')}}<u>2</u></span>
+  <span><i>2</i>{{t('참가 기업과 바이어','Exhibitors and buyers')}}<u>4</u></span>
+  <span><i>3</i>{{t('상담 결과 요약','Meeting results')}}<u>7</u><b class="pin" data-n="1">1</b></span>
+  <span><i>4</i>{{t('기업별 후속 요청','Follow-up by company')}}<u>11</u><b class="pin" data-n="2">2</b></span>
+  <span><i>5</i>{{t('다음 행사를 위한 제안','Notes for next time')}}<u>16</u></span>
+  <span class="app"><i>+</i>{{t('부록 · 상담일지 전체 · 동의받은 사진','Appendix · all meeting notes · consented photos')}}<u>18</u><b class="pin" data-n="3">3</b></span>
+ </span>
+ <span class="doc-chart"><span style="--v:.82"></span><span style="--v:.64"></span><span style="--v:.45"></span><span style="--v:.3"></span><span style="--v:.22"></span><em>{{t('표 3-1 상담 단계별 흐름(양식)','Table 3-1 flow by stage (template)')}}</em></span>
+</span>
+{% endset %}
+
+{% set docs = [
+ {'title': t('시장 비교표','Market comparison'), 'en': 'Market comparison', 'html': doc1, 'notes': [
+   t('숫자는 공식 발표만 씁니다. 표 아래에 출처와 발표일을 적습니다.','We use official figures only, with the source and date under the table.'),
+   t('나라마다 들어가려면 먼저 해야 할 등록이나 신고를 한 줄로 적습니다.','For each market, the first registration or filing you need, in one line.'),
+   t('결론을 첫 장에 씁니다. 이유와 근거는 뒤쪽에 이어집니다.','The conclusion comes first. Reasons and evidence follow.')]},
+ {'title': t('영문 소개서 전·후','English profile, before and after'), 'en': 'English profile', 'html': doc2, 'notes': [
+   t('번역한 문장은 뜻이 흐리고 근거가 없습니다. 바이어는 여기서 읽기를 멈춥니다.','Translated copy is vague and unsupported. Buyers stop reading here.'),
+   t('무엇을 만드는지, 왜 좋은지를 두 문장으로 씁니다.','Two sentences: what it is and why it matters.'),
+   t('최소 주문 수량, 납기, 맞춤 가능 여부처럼 바이어가 묻는 숫자를 한곳에 모읍니다.','MOQ, lead time and customisation, the numbers buyers ask for, in one place.')]},
+ {'title': t('상담일지','Meeting notes'), 'en': 'Meeting notes', 'html': doc3, 'notes': [
+   t('바이어의 질문을 그대로 적습니다. 다음 상담의 준비물이 됩니다.','Buyer questions, word for word. They become the brief for the next meeting.'),
+   t('견적과 샘플 요청은 따로 모아 기업별 후속 목록으로 넘깁니다.','Quote and sample requests are pulled into each company’s follow-up list.'),
+   t('할 일마다 누가, 언제까지를 붙입니다. 2주 뒤 회신은 서울길이 확인합니다.','Every task has an owner and a date. We check replies two weeks later.')]},
+ {'title': t('결과보고서','Final report'), 'en': 'Final report', 'html': doc4, 'notes': [
+   t('상담 건수와 요청 건수는 상담일지에 있는 숫자만 씁니다.','Meeting and request counts come only from the meeting notes.'),
+   t('기업마다 받은 요청과 다음 할 일을 한 장으로 정리합니다.','One page per company: what was requested and what happens next.'),
+   t('사진은 찍힌 사람의 동의를 받은 것만 싣습니다.','Photographs only with the consent of the people in them.')]}
+] %}
+
+{# ---------- 행사 범위 잡아 보기 ---------- #}
+{% set q_type = {'key': 'type', 'label': t('무엇을 준비하시나요?','What are you planning?'), 'default': 0, 'options': [
+ {'key': 'meet', 'label': t('수출상담회','Export meetings')},
+ {'key': 'expo', 'label': t('해외 전시회','Overseas exhibition')},
+ {'key': 'ir', 'label': t('투자설명회','Investor event')},
+ {'key': 'desk', 'label': t('시장조사·영문 자료','Research & materials')}]} %}
+{% set q_scale = {'key': 'scale', 'label': t('참가 규모는요?','How many companies?'), 'default': 1, 'options': [
+ {'key': 's', 'label': t('기업 10곳 이하','Up to 10')},
+ {'key': 'm', 'label': t('10~30곳','10 to 30')},
+ {'key': 'l', 'label': t('30곳 넘게','Over 30')},
+ {'key': 'x', 'label': t('아직 모름','Not sure yet')}]} %}
+{% set q_time = {'key': 'time', 'label': t('언제쯤인가요?','When is it?'), 'default': 1, 'options': [
+ {'key': '12', 'label': t('3개월 안','Within 3 months')},
+ {'key': '26', 'label': t('3~6개월 뒤','In 3 to 6 months')},
+ {'key': '52', 'label': t('6개월 넘게 남음','Over 6 months away')},
+ {'key': '0', 'label': t('아직 모름','Not sure yet')}]} %}
+{% set scope = {'questions': [q_type, q_scale, q_time], 'js': {
+ 'labels': {'type': {'meet': t('수출상담회','Export meetings'), 'expo': t('해외 전시회','Overseas exhibition'), 'ir': t('투자설명회','Investor event'), 'desk': t('시장조사·영문 자료','Research & materials')},
+            'scale': {'s': t('기업 10곳 이하','up to 10 companies'), 'm': t('기업 10~30곳','10 to 30 companies'), 'l': t('기업 30곳 넘게','over 30 companies'), 'x': t('규모 미정','size not set')},
+            'time': {'12': t('3개월 안','within 3 months'), '26': t('3~6개월 뒤','in 3 to 6 months'), '52': t('6개월 넘게 남음','over 6 months away'), '0': t('시기 미정','timing not set')}},
+ 'steps': {
+  'meet': [[12, t('참가 기업 조사표 받기','Collect exhibitor profiles')], [10, t('바이어 조사와 상담 의사 확인','Research buyers and confirm interest')], [4, t('상담 시간표와 좌석 배정','Build the meeting schedule and tables')], [2, t('통역 배치와 상담 자료 점검','Assign interpreters, check materials')], [0, t('현장 운영 · 상담일지 기록','Run the day · take meeting notes')], [-2, t('결과보고서와 기업별 후속 목록','Final report and follow-up lists')]],
+  'expo': [[24, t('부스 이야기와 공간 콘셉트 정하기','Set the booth story and concept')], [12, t('전시 그래픽과 영문 소개서','Exhibit graphics and English profile')], [4, t('시연 시간표와 안내 동선','Demo schedule and visitor route')], [0, t('현장 방문객 안내와 상담 연결','Guide visitors, connect buyers')], [-1, t('방문객 질문·자료 요청 정리','Sort visitor questions and requests')], [-3, t('영문 소개서 보완 제안','Recommend updates to materials')]],
+  'ir': [[10, t('기업별 발표 핵심 정리','Refine each company’s key messages')], [8, t('투자자 관심 분야 조사','Research investor interests')], [2, t('발표 순서와 리허설','Running order and rehearsal')], [0, t('발표 · 질의응답 진행','Pitches and Q&A')], [-1, t('관심 투자자와 개별 미팅 조율','Arrange private meetings')], [-2, t('요청 자료와 질문 전달','Send requested materials and questions')]],
+  'desk': [[1, t('제품과 목표 시장 듣기','Brief: product and target markets')], [2, t('자료 수집과 원문 대조','Collect sources, check originals')], [4, t('시장 비교표','Market comparison')], [5, t('영문 소개서 초안','English profile draft')], [6, t('고침과 마감','Revise and deliver')]]},
+ 'extra': [3, t('통역·진행 인력 추가와 좌석 관리표','Extra interpreters, staff and a table plan')],
+ 'when': {'before': t('{n}주 전','{n} wk before'), 'day': t('당일','On the day'), 'after': t('행사 뒤 {n}주','{n} wk after'), 'desk': t('시작 {n}주 차','Week {n}'), 'tight': t('일정 빠듯함','Tight')},
+ 'sum': t('{type} · {scale} · {time}','{type} · {scale} · {time}'),
+ 'mail': t('준비 순서','Plan')}} %}

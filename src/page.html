@@ -1,0 +1,389 @@
+{% from 'data.html' import services, programs, faqs, docs, scope, public_rows, buyer_steps, how with context %}
+{% macro ico(name) -%}<svg aria-hidden="true" class="ico"><use href="#i-{{name}}"/></svg>{%- endmacro %}
+{% macro contact(label, cls='btn', topic='') -%}<button type="button" class="{{cls}}" data-contact data-topic="{{topic}}"><span>{{label}}</span>{{ico('ne')}}</button>{%- endmacro %}
+{% macro brand(cls='brand', label='') -%}
+<a class="{{cls}}" href="#home"{% if label %} aria-label="{{label}}"{% endif %}>
+ <svg class="mark" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 13.5C9 13.5 11 2.5 20 2.5S31 13.5 39 13.5"/><circle cx="39" cy="13.5" r="2.4"/></svg>
+ <span class="word" lang="ko">서울길</span><span class="word-en" lang="en">SEOULGIL</span>
+</a>
+{%- endmacro %}
+{% macro film(name, alt='', cls='') -%}
+<video class="loop {{cls}}" muted playsinline loop preload="none" poster="assets/loops/{{name}}.jpg" data-src="assets/loops/{{name}}.mp4" {% if alt %}aria-label="{{alt}}" role="img"{% else %}aria-hidden="true"{% endif %}></video>
+{%- endmacro %}
+{% macro vbtn(label_pause, label_play, cls='') -%}
+<button type="button" class="round vbtn {{cls}}" aria-pressed="false" aria-label="{{label_pause}}" data-play="{{label_play}}" data-pause="{{label_pause}}">{{ico('pause')}}{{ico('play')}}</button>
+{%- endmacro %}
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{t('서울길 | 해외 진출을 돕는 전시·행사 기획사','SEOULGIL | Exhibitions and events that open global markets')}}</title>
+<meta name="description" content="{{t('주식회사 서울길은 국내 기업과 공공기관의 해외 진출을 돕는 전시·행사 기획사입니다. 시장조사로 만날 사람을 찾고, 전시 디자인으로 제품의 가치를 보여 주고, 행사가 끝난 뒤의 후속 상담까지 돕습니다.','Seoulgil is a Seoul-based exhibition and event agency helping Korean companies and public institutions reach global markets. We identify the right buyers, present products with clarity, and support the conversations that follow.')}}">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{t('서울길 | 좋은 제품에는 길이 필요합니다','SEOULGIL | Great products need a way')}}">
+<meta property="og:description" content="{{t('시장을 조사하고, 바이어를 찾고, 서로 만나는 자리를 기획합니다.','We research markets, find buyers and design the moments where they meet.')}}">
+<meta property="og:image" content="assets/share.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="alternate" hreflang="{{t('en','ko')}}" href="{{t('en','index')}}.html">
+<link rel="preload" as="image" href="assets/film.jpg" media="(min-width:721px)">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/fonts/instrument.css">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ne" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 5.5v-1h-11v11h1"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-gov" viewBox="0 0 24 24"><path d="M12 3 3 8h18zM5 10v8m4.7-8v8m4.6-8v8M19 10v8M3 20.5h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+<symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 2.8 14.6 5h3.4v3.4l2.4 2.6-2.4 2.6V17h-3.4L12 19.4 9.4 17H6v-3.4L3.6 11 6 8.4V5h3.4z"/><path d="m8.8 11.2 2.2 2.2 4.2-4.4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></symbol>
+<symbol id="i-sign" viewBox="0 0 24 24"><path d="M4 20.5h16M6.5 16.5 16 7l3 3-9.5 9.5H6.5z"/></symbol>
+</defs></svg>
+<a class="skip" href="#story">{{t('본문 바로가기','Skip to content')}}</a>
+
+<header id="header" class="site-header">
+ <div class="wrap bar">
+  {{ brand('brand', t('서울길 처음으로','SEOULGIL home')) }}
+  <nav id="menu" class="menu" aria-label="{{t('주 메뉴','Main')}}">
+   <a href="#story">{{t('회사 소개','About')}}</a>
+   <a href="#services">{{t('하는 일','Services')}}</a>
+   <a href="#programs">{{t('프로그램','Programmes')}}</a>
+   <a href="#samples">{{t('자료 견본','Samples')}}</a>
+   <a href="#public">{{t('기관 안내','Partners in Korea')}}</a>
+   <a class="lang-m" href="{{t('en','index')}}.html" hreflang="{{t('en','ko')}}">{{t('English','한국어')}}</a>
+  </nav>
+  <div class="tools">
+   <a class="lang" href="{{t('en','index')}}.html" hreflang="{{t('en','ko')}}" lang="{{t('en','ko')}}" aria-label="{{t('English version','한국어 페이지')}}">{{t('EN','KR')}}</a>
+   {{ contact(t('프로젝트 문의','Start a project'), 'btn btn-head') }}
+   <button type="button" id="burger" class="burger" aria-label="{{t('메뉴 열기','Open menu')}}" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section id="home" class="hero" aria-labelledby="hero-title" data-enter>
+ <video id="film" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+ <div class="hero-veil" aria-hidden="true"></div>
+ <h1 id="hero-title" class="sr">{{t('좋은 제품에는 길이 필요합니다. 서울길은 해외 진출을 돕는 전시·행사 기획사입니다.','Great products need a way. Seoulgil is an exhibition and event agency that opens global markets.')}}</h1>
+ <div class="phrase" aria-hidden="true">
+  {% for bar in bars %}<p class="line{{' last' if loop.last}}">{% for c in bar[lang] %}<span class="chunk">{{c}}</span>{% endfor %}</p>{% endfor %}
+ </div>
+ <div class="hero-foot">
+  <div class="wrap hero-row">
+   <p class="hero-meta"><span>{{t('해외 진출을 돕는 전시·행사 기획사','Exhibitions & events for global markets')}}</span><span class="dim">{{t('서울 마포 · 2026년 12월 설립','Mapo, Seoul · Founded December 2026')}}</span></p>
+   <div class="bars" aria-hidden="true">{% for bar in bars %}<i></i>{% endfor %}</div>
+   <div class="hero-ctrl">
+    <button type="button" id="toggle" class="round" aria-pressed="false" aria-label="{{t('영상 멈춤','Pause film')}}" data-play="{{t('영상 재생','Play film')}}" data-pause="{{t('영상 멈춤','Pause film')}}">{{ico('pause')}}{{ico('play')}}</button>
+    <a class="round down" href="#story" aria-label="{{t('아래로','Scroll down')}}">{{ico('down')}}</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+{# ① 시작한 이유 — 낱말이 하나씩 켜지고, 이어서 작은 창의 영상이 화면 가득 커진다 #}
+<section id="story" class="story" aria-labelledby="story-title">
+ <div class="say">
+  <div class="say-pin">
+   <div class="wrap center">
+    <h2 id="story-title" class="eyebrow">{{t('시작한 이유','Why we started')}}</h2>
+    <p class="statement">{{ t('박람회에서 만난 기업들은 비슷한 고민을 하고 있었습니다. 어느 시장에서 누구를 만나야 할지, 제품을 어떻게 소개해야 할지. *서울길은 그 고민에서 시작했습니다.*','At trade fairs, we kept hearing the same questions. Which market should we enter? Who should we meet? How do we explain what we make? *Seoulgil began with those questions.*')|words }}</p>
+   </div>
+  </div>
+ </div>
+ <div class="zoom">
+  <div class="zoom-pin">
+   <div class="zoom-media">{{ film('story-han', t('해 질 녘 한강 다리 위로 차들이 오가는 서울','Traffic crossing a Han River bridge at sunset, Seoul')) }}</div>
+   <div class="zoom-shade" aria-hidden="true"></div>
+   <div class="wrap zoom-over">
+    <p class="zoom-kicker">{{t('그래서 서울길은 세 가지를 합니다.','So we do three things.')}}</p>
+    <ol class="zoom-points">
+     <li><span class="en">Research</span><strong>{{t('시장조사로 만날 사람을 찾습니다.','We research who you should meet.')}}</strong></li>
+     <li><span class="en">Design</span><strong>{{t('전시 디자인으로 제품의 가치를 보여 줍니다.','We design how your product is seen.')}}</strong></li>
+     <li><span class="en">Follow-up</span><strong>{{t('행사가 끝난 뒤에도 상담이 이어지게 돕습니다.','We help the conversation continue after the event.')}}</strong></li>
+    </ol>
+   </div>
+   {{ vbtn(t('영상 멈춤','Pause video'), t('영상 재생','Play video'), 'zoom-btn') }}
+  </div>
+ </div>
+</section>
+
+{# ② 하는 일 — 영상 카드가 차례로 넘어간다(애플 '핵심부터' 방식) #}
+<section id="services" class="hl" aria-labelledby="services-title">
+ <div class="wrap hl-head">
+  <h2 id="services-title">{{t('맡기실 수 있는 일, 네 가지.','Four things you can hand to us.')}}</h2>
+  <p class="sub">{{t('필요한 일 하나만 맡기셔도 됩니다. 카드의 + 를 누르면 받게 될 자료가 나옵니다.','Hire us for one or for all four. Tap + on a card to see what you receive.')}}</p>
+ </div>
+ <div class="hl-track" id="hl-track" role="region" aria-roledescription="{{t('넘기는 카드','carousel')}}" aria-label="{{t('하는 일 네 가지','Four services')}}" tabindex="0">
+  <ul class="hl-list">
+  {% for s in services %}
+   <li class="hl-card" aria-roledescription="{{t('카드','slide')}}" aria-label="{{loop.index}} / {{services|length}}">
+    {{ film(s.vid, s.alt) }}
+    <div class="hl-copy">
+     <p class="hl-en en">{{s.en}}</p>
+     <h3><strong>{{s.name}}.</strong> {{s.line}}.</h3>
+    </div>
+    <button type="button" class="hl-more" data-svc="{{loop.index0}}" aria-label="{{s.name}} — {{t('자세히 보기','details')}}">{{ico('plus')}}</button>
+   </li>
+  {% endfor %}
+  </ul>
+ </div>
+ <div class="hl-ctrl">
+  <div class="hl-dots">{% for s in services %}<button type="button" aria-label="{{s.name}}" {% if loop.first %}aria-current="true"{% endif %}><i></i></button>{% endfor %}</div>
+  {{ vbtn(t('카드 넘기기 멈춤','Pause slideshow'), t('카드 넘기기 재생','Play slideshow'), 'hl-play dark-glass') }}
+ </div>
+ {% for s in services %}
+ <template class="svc-detail" data-i="{{loop.index0}}">
+  <p class="en dlg-en">{{s.en}}</p>
+  <h2 class="dlg-title">{{s.name}}</h2>
+  <p class="dlg-line">{{s.line}}</p>
+  <p class="dlg-desc">{{s.desc}}</p>
+  <h3 class="mini">{{t('받는 자료','You receive')}}</h3>
+  <ul class="outs">{% for o in s.outs %}<li>{{ico('doc')}}{{o}}</li>{% endfor %}</ul>
+ </template>
+ {% endfor %}
+</section>
+
+{# ③ 일하는 방식 — 화면을 내리면 칸이 하나씩 켜진다 #}
+<section id="how" class="how" aria-labelledby="how-title">
+ <div class="wrap">
+  <h2 id="how-title" class="center">{{t('일하는 방식은 처음부터 분명하게.','How we work, stated up front.')}}</h2>
+  <ul class="how-grid">
+  {% for v, k, d in how %}
+   <li><strong class="how-v">{{v}}</strong><span class="how-k">{{k}}</span><span class="how-d">{{d}}</span></li>
+  {% endfor %}
+  </ul>
+ </div>
+</section>
+
+{# ④ 프로그램 — 화면 가득한 영상 위에서 준비·현장·사후 세 단계가 차례로 켜진다 #}
+<section id="programs" class="programs" aria-labelledby="programs-title">
+ <div class="wrap prog-head center">
+  <p class="eyebrow">{{t('프로그램','Programmes')}}</p>
+  <h2 id="programs-title">{{t('프로그램마다 앞뒤까지 설계합니다.','Every programme, planned end to end.')}}</h2>
+  <p class="sub">{{t('사전 준비부터 현장 운영, 사후 관리까지 서울길이 함께합니다.','From preparation to the day itself to the follow-up, we stay with you.')}}</p>
+  <nav class="prog-jump" aria-label="{{t('프로그램 바로 가기','Jump to a programme')}}">
+  {% for p in programs %}<a href="#prog-{{loop.index}}">{{p.name}}</a>{% endfor %}
+  </nav>
+ </div>
+ {% for p in programs %}
+ <article id="prog-{{loop.index}}" class="chapter" aria-labelledby="prog-{{loop.index}}-title">
+  <div class="ch-pin">
+   <div class="ch-media">{{ film(p.vid, p.alt) }}</div>
+   <div class="ch-shade" aria-hidden="true"></div>
+   <div class="wrap ch-in">
+    <div class="ch-text">
+     <p class="ch-eye"><span class="ch-n">0{{loop.index}}</span>{{p.name}}</p>
+     <h3 id="prog-{{loop.index}}-title">{{p.head}}</h3>
+     <p class="ch-intro">{{p.intro}}</p>
+     {{ contact(t('이 프로그램 문의','Discuss this programme'), 'link white', p.name) }}
+    </div>
+    <div class="ch-steps">
+     <div class="ch-rail" aria-hidden="true"><i></i></div>
+     <ol>
+     {% for st in p.steps %}
+      <li><span class="en">{{ ['Before','On site','After'][loop.index0] }}</span><h4>{{ [t('사전 준비','Before'),t('현장 운영','On site'),t('사후 관리','After')][loop.index0] }}</h4><p>{{st}}</p></li>
+     {% endfor %}
+     </ol>
+    </div>
+   </div>
+   {{ vbtn(t('영상 멈춤','Pause video'), t('영상 재생','Play video'), 'ch-btn') }}
+  </div>
+ </article>
+ {% endfor %}
+</section>
+
+{# ⑤ 자료 견본 — 설계선만 있던 문서가 인쇄되듯 채워지고, 네 장으로 펼쳐진다 #}
+<section id="samples" class="samples" aria-labelledby="samples-title">
+ <div class="smp-pin">
+  <div class="wrap smp-head center">
+   <p class="eyebrow">{{t('자료 견본','Samples')}}</p>
+   <h2 id="samples-title">{{t('맡기기 전에, 받게 될 자료부터.','See what you receive, before you hire us.')}}</h2>
+   <p class="sub">{{t('시장 비교표, 영문 소개서, 상담일지, 결과보고서. 누르면 크게 열리고 빨간 점에 풀이가 있습니다.','Market comparison, English profile, meeting notes and final report. Open one and tap the red points for notes.')}}</p>
+  </div>
+  <div class="wrap deck">
+   <ul class="sheets">
+   {% for d in docs %}
+    <li class="sheet-li">
+     {% if loop.first %}<span class="paper ghost" aria-hidden="true">{{ d.html|safe }}</span><i class="scan" aria-hidden="true"></i>{% endif %}
+     <button type="button" class="sheet" data-doc="{{loop.index0}}" aria-label="{{d.title}} — {{t('크게 보기','open')}}">
+      <span class="paper">{{ d.html|safe }}</span>
+     </button>
+     <p class="sheet-name"><span>{{d.title}}</span><span class="en">{{d.en}}</span></p>
+     <template class="notes">{% for n in d.notes %}<li>{{n}}</li>{% endfor %}</template>
+    </li>
+   {% endfor %}
+   </ul>
+   <p class="badge">{{t('견본 · 실제 수행 사례가 아닙니다','Samples · Not actual client projects')}}</p>
+  </div>
+ </div>
+</section>
+
+{# ⑥ 행사 범위 잡아 보기 — 고르면 길 위에 준비 순서가 놓인다 #}
+<section id="scope" class="scope" aria-labelledby="scope-title">
+ <div class="wrap">
+  <div class="center scope-head">
+   <p class="eyebrow">{{t('행사 범위 잡아 보기','Plan sketch')}}</p>
+   <h2 id="scope-title">{{t('세 가지를 고르면, 준비할 길이 보입니다.','Three choices. Your plan, in order.')}}</h2>
+   <p class="sub">{{t('고른 내용과 준비 순서를 그대로 문의에 붙일 수 있습니다.','Send your choices and the plan with your enquiry as they are.')}}</p>
+  </div>
+  <div class="scope-box">
+   <form id="scope-form" class="choices">
+   {% for q in scope.questions %}
+    <fieldset>
+     <legend>{{q.label}}</legend>
+     <div class="chips">{% for o in q.options %}<label><input type="radio" name="{{q.key}}" value="{{o.key}}" {{'checked' if loop.index0 == q.default}}><span>{{o.label}}</span></label>{% endfor %}</div>
+    </fieldset>
+   {% endfor %}
+   </form>
+   <div class="scope-out" aria-live="polite">
+    <p class="plan-sum" id="plan-sum"></p>
+    <div class="road-tl" id="plan-road" aria-hidden="true"><i class="rt-line"></i><i class="rt-fill"></i></div>
+    <ol class="plan-steps" id="plan-steps"></ol>
+    <div class="plan-foot">
+     <p>{{t('기간은 보통의 순서를 보여 드리는 예시입니다. 금액과 바이어 수는 상담 뒤에 함께 정합니다.','Timings show a typical order, not a promise. Budget and buyer numbers are agreed together after we talk.')}}</p>
+     <button type="button" class="btn" id="plan-send"><span>{{t('이 내용으로 문의하기','Send this as an enquiry')}}</span>{{ico('ne')}}</button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <script type="application/json" id="scope-data">{{ scope.js|tojson }}</script>
+</section>
+
+{# ⑦ 밝은 구역 — 기관 담당자 안내 · 질문과 답 #}
+<section id="public" class="public light" aria-labelledby="public-title">
+ <div class="wrap">
+  <div class="center">
+   <p class="eyebrow">{{t('기관 담당자 안내','For partners abroad')}}</p>
+   <h2 id="public-title">{{t('기관 담당자께 필요한 것만 모았습니다.','Looking for a partner in Korea?')}}</h2>
+   <p class="sub">{{t('등록 업종과 맡을 수 있는 일, 받는 자료를 한 화면에서 확인하실 수 있습니다.','Tell us what you need. We find Korean companies that fit, confirm their interest and set up the first meeting.')}}</p>
+  </div>
+  {% if lang == 'ko' %}
+  <ul class="pub-cards">
+  {% for k, big, small in public_rows %}<li class="pub-card">{{ico(['gov','tag','seal','grid','doc','sign'][loop.index0])}}<h3>{{k}}</h3><p class="pub-big">{{big}}</p><p>{{small}}</p></li>{% endfor %}
+  </ul>
+  {% else %}
+  <ol class="pub-cards buyer">
+  {% for k, v in buyer_steps %}<li class="pub-card"><span class="pub-n">{{loop.index}}</span><h3>{{k}}</h3><p>{{v}}</p></li>{% endfor %}
+  </ol>
+  <p class="buyer-note">We do not guarantee a deal. We make sure the first conversation is worth having.</p>
+  {% endif %}
+  <div class="actions">
+   <a class="btn" href="SEOULGIL-{{lang}}.pdf" download><span>{{t('회사소개서 받기','Download profile')}}</span><small>PDF</small>{{ico('download')}}</a>
+   {{ contact(t('사업 상담하기','Talk to us'), 'btn ghost') }}
+  </div>
+ </div>
+</section>
+
+<section id="faq" class="faq light" aria-labelledby="faq-title">
+ <div class="wrap faq-in">
+  <h2 id="faq-title" class="center">{{t('자주 묻는 질문.','Common questions.')}}</h2>
+  <div class="qa">
+  {% for q, a in faqs %}
+   <div class="qa-item">
+    <h3><button type="button" aria-expanded="false" aria-controls="qa-{{loop.index}}" id="qa-q-{{loop.index}}"><span>{{q}}</span>{{ico('plus')}}</button></h3>
+    <div class="qa-a" id="qa-{{loop.index}}" role="region" aria-labelledby="qa-q-{{loop.index}}"><div><p>{{a}}</p></div></div>
+   </div>
+  {% endfor %}
+  </div>
+  <p class="faq-more">{{t('여기 없는 질문은 메일로 보내 주세요.','Anything else? Write to us.')}} <a class="ulink" href="mailto:seoulgil@seoulgil.com">seoulgil@seoulgil.com</a></p>
+ </div>
+</section>
+
+<section id="close" class="close" aria-labelledby="close-title">
+ <svg class="close-road" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 285 C 300 285, 520 250, 760 170 S 1160 40, 1450 30"/></svg>
+ <div class="wrap close-in center">
+  <h2 id="close-title">{{t('어떤 만남을<br>준비하고 계신가요?','Who do you<br>want to meet?')|safe}}</h2>
+  <p>{{t('정해지지 않은 것이 많아도 괜찮습니다. 지금 아는 만큼만 적어 주세요.',"It's fine if the details are still open. Tell us what you know so far.")}}</p>
+  {{ contact(t('프로젝트 문의','Start a project'), 'btn btn-light') }}
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-top">
+   {{ brand('brand big') }}
+   <a class="mail ulink" href="mailto:seoulgil@seoulgil.com">seoulgil@seoulgil.com</a>
+  </div>
+  <div class="foot-info">
+   <p><strong>{{t('주식회사 서울길','SEOULGIL Co., Ltd.')}}</strong><span>{{t('대표 김혜리','CEO Hyeri Kim')}}</span><span>{{t('사업자등록번호','Business Registration No.')}} 333-81-04259</span></p>
+   <p>{{t('서울특별시 마포구 신촌로12다길 19, 지하1층 에이치-04호 (노고산동, 백삼빌딩)','H-04, B1, 19 Sinchon-ro 12da-gil, Mapo-gu, Seoul, Republic of Korea')}}</p>
+   <p>{{t('나라장터 입찰참가자격 등록 · 행사대행업(9901) · 광고대행업(9902)',"Registered with KONEPS, Korea's public procurement system")}}</p>
+  </div>
+  <div class="foot-base">
+   <a href="credits.html">{{t('영상·사진 출처','Film and photo credits')}}</a>
+   <a href="{{t('en','index')}}.html" hreflang="{{t('en','ko')}}">{{t('English','한국어')}}</a>
+   <span>© 2026 SEOULGIL Co., Ltd.</span>
+  </div>
+ </div>
+</footer>
+
+<dialog id="svc" class="sheetdlg" aria-labelledby="svc-title">
+ <div class="sdl-in">
+  <button type="button" class="round x" data-close aria-label="{{t('닫기','Close')}}">{{ico('close')}}</button>
+  <div class="sdl-media"><video muted playsinline loop aria-hidden="true"></video></div>
+  <div class="sdl-body" id="svc-body"></div>
+  <div class="sdl-foot">{{ contact(t('이 일 문의하기','Ask about this'), 'btn btn-light', '') }}</div>
+ </div>
+</dialog>
+
+<dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+ <div class="viewer-in">
+  <div class="viewer-doc"><span class="paper big" id="viewer-paper"></span></div>
+  <div class="viewer-side">
+   <p class="badge">{{t('견본 · 실제 수행 사례가 아닙니다','Sample · Not an actual client project')}}</p>
+   <h2 id="viewer-title"></h2>
+   <ol class="notes-list" id="viewer-notes"></ol>
+   <div class="viewer-nav">
+    <button type="button" class="round dark" data-step="-1" aria-label="{{t('이전 견본','Previous sample')}}">{{ico('left')}}</button>
+    <button type="button" class="round dark" data-step="1" aria-label="{{t('다음 견본','Next sample')}}">{{ico('right')}}</button>
+   </div>
+  </div>
+  <button type="button" class="round dark x" data-close aria-label="{{t('닫기','Close')}}">{{ico('close')}}</button>
+ </div>
+</dialog>
+
+<dialog id="inquiry" class="inquiry" aria-labelledby="inquiry-title">
+ <form method="dialog" class="inq" novalidate>
+  <button type="button" class="round dark x" data-close aria-label="{{t('닫기','Close')}}">{{ico('close')}}</button>
+  <p class="eyebrow">{{t('프로젝트 문의','Project enquiry')}}</p>
+  <h2 id="inquiry-title">{{t('지금 아는 만큼만 적어 주세요','Tell us what you know so far')}}</h2>
+  <label>{{t('관심 분야','Area of interest')}}<select name="topic">
+   <option>{{t('일반 문의','General enquiry')}}</option>
+   {% for p in programs %}<option>{{p.name}}</option>{% endfor %}
+   {% for s in services %}<option>{{s.name}}</option>{% endfor %}
+   <option>{{t('시장조사·영문 자료','Research and English materials')}}</option>
+  </select></label>
+  <div class="two">
+   <label>{{t('기업·기관명','Organisation')}}<input name="org" autocomplete="organization" maxlength="64"></label>
+   <label>{{t('예상 시기','Approximate timing')}}<input name="when" maxlength="40" placeholder="{{t('예: 내년 5월, 미정','e.g. next May, undecided')}}"></label>
+  </div>
+  <label>{{t('문의 내용','Details')}}<textarea name="message" rows="6" maxlength="900" required placeholder="{{t('관심 시장, 행사 목적, 예상 규모를 알려 주세요.','Target market, goals and expected size.')}}"></textarea></label>
+  <p class="err" id="inq-err" hidden>{{t('문의 내용을 적어 주세요.','Please add a few details.')}}</p>
+  <p class="fine">{{t('적으신 내용은 이 사이트에 저장되지 않습니다. 메일 앱이 열리면 확인하고 보내 주세요.','This site does not store your message. Your email app opens so you can review and send it.')}}</p>
+  <div class="inq-actions">
+   <button type="button" class="btn ghost" id="inq-copy">{{ico('copy')}}<span>{{t('내용 복사','Copy text')}}</span></button>
+   <button type="submit" class="btn" id="inq-send"><span>{{t('메일 앱에서 열기','Open in email app')}}</span>{{ico('ne')}}</button>
+  </div>
+  <p class="status" role="status" id="inq-status"></p>
+ </form>
+</dialog>
+
+<script type="application/json" id="cuts">{{ cuts|tojson }}</script>
+<script type="application/json" id="i18n">{{ {'mailSubject': t('[서울길 문의]','[Seoulgil enquiry]'), 'copied': t('복사했습니다. 메일에 붙여 넣어 보내 주세요.','Copied. Paste it into an email to seoulgil@seoulgil.com.'), 'opened': t('메일 앱을 열었습니다. 열리지 않으면 내용 복사를 눌러 주세요.','Your email app should open now. If not, use Copy text.'), 'org': t('기업·기관','Organisation'), 'when': t('예상 시기','Timing'), 'topic': t('관심 분야','Area'), 'tight': t('일정 빠듯함','Tight'), 'open': t('메뉴 열기','Open menu'), 'close': t('메뉴 닫기','Close menu')}|tojson }}</script>
+</body>
+</html>

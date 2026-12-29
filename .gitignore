@@ -1,0 +1,17 @@
+.vercel/
+.env
+.env.*
+.venv/
+.build-deps/
+__pycache__/
+*.py[cod]
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+site/index.html
+site/en.html
+site/credits.html
+site/styles.css
+site/assets/mark.svg

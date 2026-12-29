@@ -1,0 +1,125 @@
+/* SEOULGIL v2b — 애플 제품 페이지 방식: 검은 바탕, 큰 글자, 화면을 내리면 움직이는 장면.
+   색: 먹(검정) · 한지(밝은 구역) · 주홍 한 가지. 주홍은 '길'(선·점)과 주 버튼에만 쓴다.
+   이 파일은 build.py 가 src/css/*.css 를 이어 붙여 site/styles.css 로 만든다. */
+:root{
+  --bg:#000; --bg-1:#0c0c0e; --bg-2:#141416; --bg-3:#1d1d20;
+  --fg:#f5f3ee; --gray:#9b968c; --dim:#36342f; --line-d:rgba(245,243,238,.12);
+  --paper:#f5f3ee; --white:#fffdf9; --ink:#1b1b1d; --mute:#68645d; --line:rgba(27,27,29,.12); --faint:rgba(27,27,29,.18);
+  --red:#e0492e; --red-hi:#ff6a4d; --red-ink:#b3341c;
+  --gut:clamp(20px,5vw,72px);
+  --wrap:min(1296px, calc(100% - var(--gut)*2));
+  --pad:clamp(104px,15vh,168px);
+  --ease:cubic-bezier(.2,.7,.2,1); --ease-io:cubic-bezier(.7,0,.25,1);
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --head:64px; --r:28px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--head);background:var(--bg)}
+body{font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--fg);background:var(--bg);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"ss06"}
+img,video,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:var(--wrap);margin-inline:auto}
+.center{text-align:center}
+.en{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--fg);color:#000;padding:12px 18px;border-radius:999px;transition:top .2s}
+.skip:focus{top:12px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- 글자 ---------- */
+h2{font-size:clamp(40px,5.4vw,80px);line-height:1.08;letter-spacing:-.045em;font-weight:700;text-wrap:balance}
+html[lang=en] h2{letter-spacing:-.035em;font-weight:600}
+.eyebrow{display:block;font-size:clamp(17px,1.45vw,21px);font-weight:600;letter-spacing:-.01em;color:var(--gray);margin-bottom:14px;line-height:1.3}
+.sub{font-size:clamp(17px,1.45vw,21px);line-height:1.6;color:var(--gray);max-width:38em;margin-top:20px;font-weight:500;letter-spacing:-.015em}
+.center .sub{margin-inline:auto}
+.mini{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--gray)}
+.ulink{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .35s var(--ease)}
+.ulink:hover{background-size:0 1px;background-position:100% 100%}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--red-hi);letter-spacing:.01em}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+
+/* ---------- 버튼: 주 버튼 주홍 · 밝은 · 테두리 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-size:16px;font-weight:600;letter-spacing:-.01em;transition:transform .2s var(--ease),background .25s,color .25s,box-shadow .25s;white-space:nowrap}
+.btn .ico{transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);background:#ea5537;box-shadow:0 12px 28px -12px rgba(224,73,46,.7)}
+.btn:hover .ico{transform:translate(2px,-2px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn small{font-size:12px;opacity:.7;font-weight:500}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px var(--line-d)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px currentColor;background:transparent}
+.btn-light{background:var(--fg);color:#000}
+.btn-light:hover{background:#fff;box-shadow:0 12px 30px -12px rgba(255,255,255,.45)}
+.round{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(40,40,44,.62);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:#fff;transition:background .25s,transform .2s,box-shadow .25s}
+.round:hover{background:rgba(70,70,76,.8)}
+.round:active{transform:scale(.92)}
+.round.dark{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--faint);-webkit-backdrop-filter:none;backdrop-filter:none}
+.round.dark:hover{background:rgba(27,27,29,.06);box-shadow:inset 0 0 0 1px var(--ink)}
+.vbtn .ico,#toggle .ico{width:16px;height:16px}
+.vbtn .ico:last-child,#toggle .ico:last-child{display:none}
+.vbtn[aria-pressed=true] .ico:first-child,#toggle[aria-pressed=true] .ico:first-child{display:none}
+.vbtn[aria-pressed=true] .ico:last-child,#toggle[aria-pressed=true] .ico:last-child{display:block}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:17px;color:var(--red-hi);transition:gap .3s var(--ease)}
+.link:hover{gap:12px}
+.link.white{color:#fff}
+.link.white .ico{color:var(--red-hi)}
+
+/* ---------- 머리 ---------- */
+.site-header{position:fixed;inset:0 0 auto;z-index:40;height:var(--head);color:#fff;transition:background .4s,box-shadow .4s}
+.site-header .bar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-header.solid{background:rgba(10,10,12,.74);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.brand{display:inline-flex;align-items:center;gap:10px;flex:none;min-height:44px}
+.brand .mark{width:34px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;overflow:visible}
+.brand .mark circle{fill:var(--red);stroke:none}
+.brand .word{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.brand .word-en{font-size:10.5px;font-weight:600;letter-spacing:.24em;line-height:1;opacity:.62;padding-left:10px;border-left:1px solid rgba(255,255,255,.35)}
+.brand.big .mark{width:52px;height:21px}
+.brand.big .word{font-size:34px}
+.brand.big .word-en{font-size:12px}
+.menu{display:flex;gap:clamp(18px,2.4vw,36px);font-size:14px;font-weight:500}
+.menu a{position:relative;padding:12px 0;opacity:.86;transition:opacity .25s}
+.menu a:hover,.menu a[aria-current]{opacity:1}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.menu a:hover::after,.menu a[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.menu .lang-m{display:none}
+.tools{display:flex;align-items:center;gap:12px}
+.lang{display:grid;place-items:center;min-width:44px;height:44px;font-size:13px;font-weight:600;letter-spacing:.08em;border-radius:999px;transition:background .25s}
+.lang:hover{background:rgba(255,255,255,.12)}
+.btn-head{height:36px;padding:0 16px;font-size:14px}
+.btn-head .ico{width:15px;height:15px}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .3s var(--ease),top .3s}
+.burger span:first-child{top:18px}.burger span:last-child{top:26px}
+.burger[aria-expanded=true] span:first-child{top:22px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{top:22px;transform:rotate(-45deg)}
+
+/* ---------- 첫 화면 (그대로) ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000 url(assets/film.jpg) center/cover;color:#fff;isolation:isolate}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 62%,rgba(0,0,0,.62) 100%),
+  radial-gradient(60% 45% at 50% 50%,rgba(0,0,0,.26),rgba(0,0,0,0) 70%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18vh;z-index:-1;background:linear-gradient(0deg,#000,rgba(0,0,0,0))}
+.hero-veil{position:absolute;inset:0;background:#000;z-index:1;pointer-events:none;animation:veil 1.4s .15s var(--ease) forwards}
+@keyframes veil{to{opacity:0;visibility:hidden}}
+.phrase{position:absolute;inset:0;display:grid;place-items:center;padding:0 var(--gut);text-align:center;pointer-events:none}
+.phrase .line{grid-area:1/1;font-size:clamp(42px,7.4vw,124px);font-weight:300;line-height:1.08;letter-spacing:-.045em;max-width:12em;text-wrap:balance;text-shadow:0 2px 40px rgba(0,0,0,.25);opacity:0;transition:opacity .25s}
+html[lang=en] .phrase .line{letter-spacing:-.035em;max-width:14em}
+.phrase .line.on{opacity:1}
+.chunk{display:inline-block;margin:0 .13em;opacity:0;filter:blur(14px);transform:translateY(.16em) scale(1.02);transition:opacity .42s var(--ease),filter .5s var(--ease),transform .5s var(--ease)}
+.chunk.in{opacity:1;filter:none;transform:none}
+.hero-foot{position:absolute;left:0;right:0;bottom:clamp(22px,4.2vh,44px)}
+.hero-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px}
+.hero-meta{display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500;line-height:1.5}
+.hero-meta .dim{opacity:.62;font-weight:400}
+.bars{display:flex;gap:8px;padding-bottom:20px}
+.bars i{width:clamp(28px,3.4vw,52px);height:2px;background:rgba(255,255,255,.28);position:relative;overflow:hidden;border-radius:2px}
+.bars i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--p,0));transform-origin:left}
+.hero-ctrl{display:flex;gap:10px;justify-self:end}
+.down .ico{animation:nudge 2.4s var(--ease) infinite}
+@keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateY(4px)}}

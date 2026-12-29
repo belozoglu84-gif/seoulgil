@@ -1,0 +1,49 @@
+/* ---------- 견본 문서 안쪽 (v2 그대로) ---------- */
+/* 문서 안쪽 — 종이 폭(cqw)에 맞춰 함께 커진다 */
+.doc{display:flex;flex-direction:column;gap:3.4cqw;height:100%;padding:7.5cqw 7cqw;font-size:3cqw;line-height:1.45;color:#1d1d1f;letter-spacing:-.01em}
+.doc>span{display:block}
+.doc-top{display:flex!important;justify-content:space-between;align-items:center;font-size:2.4cqw;font-weight:700;letter-spacing:.06em;color:#6c6860;padding-bottom:3cqw;border-bottom:.3cqw solid #1d1d1f}
+.stamp{color:var(--red-ink);border:.3cqw solid currentColor;padding:.4cqw 1.6cqw;border-radius:1cqw;letter-spacing:.04em}
+.doc-title{font-size:6cqw;font-weight:700;letter-spacing:-.045em;line-height:1.2}
+.doc-title em{display:block;font-style:normal;font-size:2.8cqw;font-weight:500;color:#6c6860;letter-spacing:0;margin-top:1.4cqw}
+.doc-table{display:grid!important;font-size:2.55cqw}
+.tr{display:grid;grid-template-columns:1fr 1.15fr 2fr .6fr;gap:2cqw;padding:2.2cqw 0;border-bottom:.2cqw solid #e2ddd3;align-items:start}
+.tr.th{font-weight:700;color:#6c6860;font-size:2.2cqw;border-bottom:.3cqw solid #1d1d1f}
+.tr .num{font-weight:700;font-feature-settings:"tnum"}
+.rank{justify-self:end;display:grid;place-items:center;width:4.6cqw;height:4.6cqw;border-radius:50%;background:#ece7de;font-weight:700}
+.rank.r1{background:var(--red);color:#fff}
+.doc-bars{display:grid!important;gap:1.6cqw;font-size:2.3cqw;color:#6c6860}
+.doc-bars>span{display:grid;grid-template-columns:1fr 9cqw;align-items:center;gap:2cqw}
+.doc-bars i{display:block;height:2.2cqw;background:#1d1d1f;width:calc(var(--v)*100%);border-radius:.4cqw}
+.doc-bars>span:first-child i{background:var(--red)}
+.doc-note{background:#f4efe6;padding:3cqw;border-radius:1.4cqw;font-size:2.7cqw;position:relative}
+.doc-src{margin-top:auto;font-size:2cqw;color:#8a857c;line-height:1.5}
+.ba{display:grid!important;grid-template-columns:1fr 1fr;gap:3cqw;flex:1}
+.ba>span{display:flex;flex-direction:column;gap:2cqw;padding:3.4cqw;border-radius:1.4cqw;position:relative}
+.before{background:#f1eee8;color:#8a857c}
+.before s{text-decoration-color:rgba(179,52,28,.6);text-decoration-thickness:.25cqw;font-size:2.6cqw}
+.after{background:#1d1d1f;color:#f3f0ea}
+.after strong{font-size:4cqw;line-height:1.2;letter-spacing:-.03em}
+.after>span{font-size:2.6cqw;color:#cfc9bd}
+.tag{font-family:var(--serif);font-style:italic;font-size:3.6cqw!important;color:inherit!important;opacity:.8}
+.mini-list{display:flex!important;flex-wrap:wrap;gap:1.4cqw;margin-top:auto}
+.mini-list span{border:.2cqw solid rgba(243,240,234,.35);border-radius:4cqw;padding:.6cqw 1.8cqw;font-size:2.2cqw}
+.kv{display:grid!important;gap:1.4cqw;padding:2.6cqw 0;border-top:.2cqw solid #e2ddd3;border-bottom:.2cqw solid #e2ddd3}
+.kv>span{display:grid;grid-template-columns:16cqw 1fr;gap:2cqw}
+.kv b,.block>b,.todo>b{font-weight:700;color:#6c6860;font-size:2.4cqw}
+.block{display:flex!important;flex-direction:column;gap:1cqw;position:relative}
+.block .dchips{display:flex;gap:1.6cqw;flex-wrap:wrap}
+.block .dchips span{background:#f4efe6;border-radius:4cqw;padding:.8cqw 2.2cqw;font-weight:600}
+.todo{display:flex!important;flex-direction:column;gap:1.4cqw;margin-top:auto;padding:3cqw;background:#f4efe6;border-radius:1.4cqw;position:relative}
+.todo>span{display:flex;align-items:center;gap:2cqw}
+.todo i{width:2.8cqw;height:2.8cqw;border:.3cqw solid #1d1d1f;border-radius:.6cqw;flex:none}
+.toc{display:grid!important}
+.toc>span{display:grid;grid-template-columns:6cqw 1fr auto;align-items:baseline;gap:2cqw;padding:2.6cqw 0;border-bottom:.2cqw solid #e2ddd3;font-size:3.2cqw;font-weight:600;position:relative}
+.toc i{font-style:normal;font-family:var(--serif);font-size:4.2cqw;color:var(--red-ink)}
+.toc u{text-decoration:none;color:#8a857c;font-weight:500;font-feature-settings:"tnum"}
+.toc .app{font-size:2.6cqw;color:#6c6860}
+.doc-chart{display:flex!important;align-items:flex-end;gap:2cqw;height:20cqw;margin-top:auto;padding-top:3cqw;border-top:.2cqw solid #e2ddd3;position:relative}
+.doc-chart>span{flex:1;height:calc(var(--v)*100%);background:#d9d3c8;border-radius:.6cqw .6cqw 0 0}
+.doc-chart>span:first-child{background:#1d1d1f}
+.doc-chart em{position:absolute;left:0;top:-.6cqw;font-style:normal;font-size:2.1cqw;color:#8a857c}
+.pin{display:none}
