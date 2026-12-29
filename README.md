@@ -8,7 +8,9 @@
 2. **Commit changes**에서 새 브랜치를 만들고 변경 내용을 저장한 뒤 **Create pull request**를 누릅니다. 여러 파일을 고칠 때는 같은 브랜치에 저장합니다.
 3. Vercel 빌드가 성공하면 미리보기에서 국문과 영문, 모바일 화면을 확인합니다. 미리보기에 접근할 수 없으면 아래 방법으로 PC에서 확인할 수 있습니다.
 4. 공개할 준비가 되면 **Merge pull request**를 누르고 병합을 확정합니다. Vercel이 `main`의 내용을 빌드하고 성공하면 운영 사이트에 반영합니다.
-5. [국문](https://seoulgil.com)과 [영문](https://seoulgil.com/en.html)에서 바뀐 내용을 확인합니다.
+5. [최근 변경 기록](https://github.com/belozoglu84-gif/seoulgil/commits/main/)에서 Vercel 작업이 성공했는지 확인한 뒤 [국문](https://seoulgil.com)과 [영문](https://seoulgil.com/en.html)에서 바뀐 내용을 확인합니다.
+
+초대를 받은 작업자는 먼저 본인의 GitHub 계정에서 초대를 수락하세요. GitHub에서 수정하고 병합할 때 사이트 소유자의 Vercel 로그인 정보는 필요하지 않습니다. 미리보기에는 별도의 접근 권한이 필요할 수 있습니다.
 
 **주의**　`main`에 바로 저장해도 운영 배포가 시작됩니다. 이 저장소는 공개되어 있으므로 계정 정보, 비공개 서류, 고객 자료는 커밋과 이슈에 넣지 마세요.
 

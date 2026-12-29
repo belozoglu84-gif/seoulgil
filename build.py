@@ -7,6 +7,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / 'site'
+
+
 def write_site(name, text):
     # 운영본과 동일한 줄바꿈을 유지해 Windows와 Linux에서 같은 결과를 만듭니다.
     with (SITE / name).open('w', encoding='utf-8', newline='\r\n') as out:
@@ -33,7 +35,8 @@ def words(text):
 env.filters['words'] = words
 
 # 스타일은 src/css 에 나눠 두고 이름 순서대로 이어 붙인다
-write_site('styles.css', '\n'.join(f.read_text(encoding='utf-8') for f in sorted((ROOT / 'src' / 'css').glob('*.css'))))
+styles = sorted((ROOT / 'src' / 'css').glob('*.css'))
+write_site('styles.css', '\n'.join(f.read_text(encoding='utf-8') for f in styles))
 cuts = json.loads((SITE / 'assets' / 'cuts.json').read_text(encoding='utf-8'))
 
 for lang, name in (('ko', 'index'), ('en', 'en')):
@@ -76,8 +79,8 @@ credits = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta n
 <p>글꼴 Fonts · Pretendard, Instrument Serif — SIL Open Font License 1.1</p>
 </main></body></html>'''
 write_site('credits.html', credits)
-(SITE / 'assets' / 'mark.svg').write_text(
+write_site('assets/mark.svg',
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111214"/>'
     '<path d="M10 42c10 0 13-20 22-20s12 20 22 20" fill="none" stroke="#f3f0ea" stroke-width="4.5" stroke-linecap="round"/>'
-    '<circle cx="54" cy="42" r="5" fill="#d8432a"/></svg>', encoding='utf-8')
+    '<circle cx="54" cy="42" r="5" fill="#d8432a"/></svg>')
 print('credits · mark 끝')
