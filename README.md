@@ -14,17 +14,19 @@ GitHub에서 수정하고 병합할 때 사이트 소유자의 Vercel 로그인 
 
 **주의**　`main`에 바로 저장해도 운영 배포가 시작됩니다. 이 저장소는 공개되어 있으므로 계정 정보, 비공개 서류, 고객 자료는 커밋과 이슈에 넣지 마세요.
 
-## 파일 찾기
+## 수정할 파일 찾기
+
+아래 링크는 모두 `preview` 브랜치로 열립니다. 다른 사람이 같은 브랜치에서 작업했다면 공개 전에 함께 반영될 변경 사항을 확인하세요.
 
 | 바꿀 내용 | 파일 |
 |---|---|
-| 서비스 소개, 프로그램, 견본 자료, 자주 묻는 질문 | [src/data.html](src/data.html) |
-| 첫 화면, 메뉴, 구역 순서, 하단 연락처 | [src/page.html](src/page.html) |
-| 글꼴, 색상, 간격과 반응형 배치 | [src/css](src/css) |
-| 클릭과 스크롤 동작 | [site/main.js](site/main.js) |
-| 이미지, 영상, 글꼴 파일 | [site/assets](site/assets) |
-| 소개서 | [국문 PDF](site/SEOULGIL-ko.pdf) · [영문 PDF](site/SEOULGIL-en.pdf) |
-| 출처 목록과 생성 방식 | [build.py](build.py) |
+| 서비스 소개, 프로그램, 견본 자료, 자주 묻는 질문 | [src/data.html](https://github.com/belozoglu84-gif/seoulgil/blob/preview/src/data.html) |
+| 첫 화면, 메뉴, 구역 순서, 하단 연락처 | [src/page.html](https://github.com/belozoglu84-gif/seoulgil/blob/preview/src/page.html) |
+| 글꼴, 색상, 간격과 반응형 배치 | [src/css](https://github.com/belozoglu84-gif/seoulgil/tree/preview/src/css) |
+| 클릭과 스크롤 동작 | [site/main.js](https://github.com/belozoglu84-gif/seoulgil/blob/preview/site/main.js) |
+| 이미지, 영상, 글꼴 파일 | [site/assets](https://github.com/belozoglu84-gif/seoulgil/tree/preview/site/assets) |
+| 소개서 | [국문 PDF](https://github.com/belozoglu84-gif/seoulgil/blob/preview/site/SEOULGIL-ko.pdf) · [영문 PDF](https://github.com/belozoglu84-gif/seoulgil/blob/preview/site/SEOULGIL-en.pdf) |
+| 출처 목록과 생성 방식 | [build.py](https://github.com/belozoglu84-gif/seoulgil/blob/preview/build.py) |
 
 `index.html`, `en.html`, `credits.html`, `styles.css`와 `assets/mark.svg`는 빌드할 때 만들어집니다. 해당 파일을 바꾸려면 표에 있는 원본을 수정하세요. 사진과 영상을 교체할 때는 사용 범위와 출처를 확인하세요.
 
